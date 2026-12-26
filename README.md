@@ -68,5 +68,3 @@ program's `Layout` tab. This button is no longer there in Cinnamon 6.6.4.
 
 An update of the `xkb-data` package can overwrite `evdev.xml`. In that case add the entry again.
 
-If the accented letters work but Right Alt + 5 doesn't give €, the similar *Hungarian (US)* layout is
-probably active. Running `setxkbmap -query` should show `us_hu` as the layout.

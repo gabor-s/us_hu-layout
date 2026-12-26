@@ -17,6 +17,11 @@ The [us_hu](us_hu) file adds Hungarian characters and the Euro sign to the US la
 | Right Alt + T   | ű |
 | Right Alt + 5   | € |
 
+### Caveat
+
+While Caps Lock is on, Right Alt + Shift + [ still gives a capital Ő instead of a small ő. The other
+accented letters work as expected.
+
 ## How to try
 
 1. Copy the file [us_hu](us_hu) to `/usr/share/X11/xkb/symbols` folder.
@@ -38,9 +43,32 @@ will be used.
 1. Copy the file [us_hu](us_hu) to `/usr/share/X11/xkb/symbols` folder.
 2. Others should be able to read the file, so the permission should be `-rw-r--r--`
 3. Modify the `/etc/default/keyboard` file and set `XKBLAYOUT` to `us_hu`.
-4. For some reason I had to click on the `Reset to Defauls` button on the `Keyboard` program's `Layout` tab, so the `us_hu` layout showed up on the left pane and everything is working now.
+4. For some reason I had to click on the `Reset to Defaults` button on the `Keyboard` program's `Layout` tab, so the `us_hu` layout showed up on the left pane and everything is working now.
 
-### Cinnamon 6.6.4
-In Cinnamon 6.6.4 there's no `Reset to Defauls` button on the `Keyboard` program's `Layout` tab, but clicking on the `Add` button in the `Enabled layouts` section and checking the `Include less-common layouts` checkbox the `Hungarian (US)` layout can be selected. I don't where this name (`Hungarian (US)`) is coming from :)
+### Cinnamon
 
+Cinnamon's own keyboard settings override `/etc/default/keyboard`, so the layout has to be selected
+there as well. It only appears in the list after it is registered:
 
+1. Back up `/usr/share/X11/xkb/rules/evdev.xml`, then add the following just before `</layoutList>`:
+
+   ```xml
+   <layout>
+     <configItem>
+       <name>us_hu</name>
+       <shortDescription>hu</shortDescription>
+       <description>English (US with Hungarian characters)</description>
+       <countryList><iso3166Id>US</iso3166Id></countryList>
+       <languageList><iso639Id>eng</iso639Id><iso639Id>hun</iso639Id></languageList>
+     </configItem>
+   </layout>
+   ```
+
+2. Log out and back in.
+3. In *System Settings > Keyboard > Layouts* add *English (US with Hungarian characters)* and remove
+the old layout.
+
+An update of the `xkb-data` package can overwrite `evdev.xml`. In that case add the entry again.
+
+If the accented letters work but Right Alt + 5 doesn't give €, the similar *Hungarian (US)* layout is
+probably active. Running `setxkbmap -query` should show `us_hu` as the layout.

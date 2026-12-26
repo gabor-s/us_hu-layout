@@ -40,10 +40,16 @@ will be used.
 
 ## How to make it persistent in Linux Mint Debian Edition (LMDE)
 
-1. Copy the file [us_hu](us_hu) to `/usr/share/X11/xkb/symbols` folder.
-2. Others should be able to read the file, so the permission should be `-rw-r--r--`
-3. Modify the `/etc/default/keyboard` file and set `XKBLAYOUT` to `us_hu`.
-4. For some reason I had to click on the `Reset to Defaults` button on the `Keyboard` program's `Layout` tab, so the `us_hu` layout showed up on the left pane and everything is working now.
+1. Copy the file [us_hu](us_hu) to the `/usr/share/X11/xkb/symbols` folder, readable by everyone. From the
+root of this repository:
+
+   ```sh
+   sudo install -o root -g root -m 644 xkb/us_hu /usr/share/X11/xkb/symbols/us_hu
+   ```
+
+2. Modify the `/etc/default/keyboard` file and set `XKBLAYOUT` to `us_hu`. This is the system-wide default,
+used for example by the login screen and the text console.
+3. If you use Cinnamon, follow the steps below as well.
 
 ### Cinnamon
 
@@ -67,6 +73,9 @@ there as well. It only appears in the list after it is registered:
 2. Log out and back in.
 3. In *System Settings > Keyboard > Layouts* add *English (US with Hungarian characters)* and remove
 the old layout.
+
+In older Cinnamon versions it was enough to click on the `Reset to Defaults` button on the `Keyboard`
+program's `Layout` tab. This button is no longer there in Cinnamon 6.6.4.
 
 An update of the `xkb-data` package can overwrite `evdev.xml`. In that case add the entry again.
 
